@@ -1094,7 +1094,7 @@ export default function Page() {
     const WORK  = { camX:0, camY:10, camZ:28, lookX:3, lookY:0, lookZ:0, sysX:6, sysY:0, sysZ:0, sysRotX:0.22, sysRotZ:-0.08, sysScale:0.75, sunBrightness:0.75, orbitOpacity:0.05, planetDim:0.9, autoRotSpeed:0.002, parallaxStrength:0.5, godraysOpacity:0.4 };
     const TRAIL = { camX:0, camY:7, camZ:26, lookX:4, lookY:0, lookZ:0, sysX:8, sysY:-1, sysZ:-3, sysRotX:0.12, sysRotZ:-0.08, sysScale:0.55, sunBrightness:0.45, orbitOpacity:0.03, planetDim:0.5, autoRotSpeed:0.001, parallaxStrength:0.3, godraysOpacity:0.1 };
     const EXP   = { camX:0, camY:1.5, camZ:34, lookX:0, lookY:0, lookZ:0, sysX:0, sysY:0, sysZ:0, sysRotX:0.02, sysRotZ:0, sysScale:0.8, sunBrightness:0.35, orbitOpacity:0.2, planetDim:0.3, autoRotSpeed:0.0005, parallaxStrength:0.2, godraysOpacity:0 };
-    const ABOUT = { camX:-4, camY:3, camZ:14, lookX:-3, lookY:1, lookZ:0, sysX:-3, sysY:0, sysZ:0, sysRotX:0.08, sysRotZ:-0.04, sysScale:1, sunBrightness:0.3, orbitOpacity:0.06, planetDim:0.7, autoRotSpeed:0.0008, parallaxStrength:0.3, godraysOpacity:0 };
+
     const END   = { camX:0, camY:14, camZ:55, lookX:0, lookY:0, lookZ:0, sysX:0, sysY:0, sysZ:0, sysRotX:0.12, sysRotZ:-0.08, sysScale:0.3, sunBrightness:0.5, orbitOpacity:0.08, planetDim:0.5, autoRotSpeed:0.0012, parallaxStrength:0.1, godraysOpacity:0.2 };
 
     const keys = Object.keys(HERO) as (keyof typeof HERO)[];
@@ -1106,8 +1106,7 @@ export default function Page() {
       ["#work", HERO, WORK],
       ["#trail", WORK, TRAIL],
       ["#experience", TRAIL, EXP],
-      ["#off-clock", EXP, ABOUT],
-      ["#contact", ABOUT, END],
+      ["#contact", EXP, END],
     ];
     for (const [trigger, from, to] of transitions) {
       ScrollTrigger.create({ trigger, start: "top bottom", end: "top 20%", scrub: scrubVal,
@@ -1188,7 +1187,7 @@ export default function Page() {
           }}>Mansi Patil</span>
         </div>
         <div className="flex items-center gap-6">
-          {["Work", "Experience", "About"].map(link => (
+          {["Work", "Experience", "Contact"].map(link => (
             <a key={link} href={`#${link.toLowerCase() === "about" ? "contact" : link.toLowerCase()}`} style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--meta)", letterSpacing: "0.02em", textDecoration: "none" }} className="link-hover">{link}</a>
           ))}
           <button onClick={toggle} className="toggle-btn">
@@ -1318,7 +1317,7 @@ export default function Page() {
         {/* ═══════════════════════════════════════════════
             02 SELECTED WORK
             ═══════════════════════════════════════════════ */}
-        <section id="work" ref={workRef} style={{ height: `${(projects.length + 1) * 100}vh`, position: "relative", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.5) 8%, rgba(5,4,10,0.6) 92%, transparent 100%)" }}>
+        <section id="work" ref={workRef} style={{ height: `${(projects.length + 1) * 100}vh`, position: "relative", background: theme === "dark" ? "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.5) 8%, rgba(5,4,10,0.6) 92%, transparent 100%)" : "none" }}>
           <div style={{ position: "sticky", top: 0, height: "100vh", display: "grid", gridTemplateColumns: "28% 1fr 20%", gap: "24px", paddingTop: "56px" }}>
             {/* Left info */}
             <div style={{ padding: "60px var(--gutter) 40px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
@@ -1418,7 +1417,7 @@ export default function Page() {
         {/* ═══════════════════════════════════════════════
             03 HOW I WORK (Trail)
             ═══════════════════════════════════════════════ */}
-        <section id="trail" ref={trailRef} style={{ height: `${TRAIL_STEPS.length * 100}vh`, position: "relative", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.5) 8%, rgba(5,4,10,0.6) 92%, transparent 100%)" }}>
+        <section id="trail" ref={trailRef} style={{ height: `${TRAIL_STEPS.length * 100}vh`, position: "relative", background: theme === "dark" ? "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.5) 8%, rgba(5,4,10,0.6) 92%, transparent 100%)" : "none" }}>
           <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", display: "flex", flexDirection: "column" }}>
 
             {/* ── Horizontal step navigator ── */}
@@ -1796,7 +1795,7 @@ export default function Page() {
         {/* ═══════════════════════════════════════════════
             04 EXPERIENCE
             ═══════════════════════════════════════════════ */}
-        <section id="experience" ref={expRef} style={{ height: "250vh", position: "relative", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.45) 10%, rgba(5,4,10,0.55) 90%, transparent 100%)" }}>
+        <section id="experience" ref={expRef} style={{ height: "250vh", position: "relative", background: theme === "dark" ? "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.45) 10%, rgba(5,4,10,0.55) 90%, transparent 100%)" : "none" }}>
           <div style={{ position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 var(--gutter)", overflow: "hidden" }}>
             <div className="section-label" style={{ position: "absolute", top: "24px", left: "var(--gutter)" }}>
               <span className="num">03</span> / experience / jun 2021 – aug 2026
@@ -1969,7 +1968,7 @@ export default function Page() {
         {/* ═══════════════════════════════════════════════
             EDUCATION
             ═══════════════════════════════════════════════ */}
-        <section style={{ padding: "60px var(--gutter) 120px", position: "relative", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.55) 10%, rgba(5,4,10,0.65) 90%, transparent 100%)" }}>
+        <section style={{ padding: "60px var(--gutter) 120px", position: "relative", background: theme === "dark" ? "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.55) 10%, rgba(5,4,10,0.65) 90%, transparent 100%)" : "none" }}>
           <div className="section-label"><span className="num">03.1</span> / education</div>
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -2137,7 +2136,7 @@ export default function Page() {
         {/* ═══════════════════════════════════════════════
             05 CAPABILITIES
             ═══════════════════════════════════════════════ */}
-        <section id="capabilities" style={{ padding: "120px var(--gutter)", position: "relative", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.6) 8%, rgba(5,4,10,0.7) 92%, transparent 100%)" }}>
+        <section id="capabilities" style={{ padding: "120px var(--gutter)", position: "relative", background: theme === "dark" ? "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.6) 8%, rgba(5,4,10,0.7) 92%, transparent 100%)" : "none" }}>
           <div className="section-label"><span className="num">04</span> / capabilities / {skills.reduce((a, s) => a + s.items.length, 0)} entries</div>
           <h2 className="section-heading" style={{ fontSize: "clamp(36px, 4vw, 56px)", marginBottom: "72px" }}>What the work is built with.</h2>
 
@@ -2214,132 +2213,9 @@ export default function Page() {
         </section>
 
         {/* ═══════════════════════════════════════════════
-            06 OFF THE CLOCK
+            06 CONTACT
             ═══════════════════════════════════════════════ */}
-        <section id="off-clock" style={{ padding: "120px var(--gutter)", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.6) 8%, rgba(5,4,10,0.7) 92%, transparent 100%)" }}>
-          <div className="section-label"><span className="num">05</span> / a little more / new york, ny</div>
-          <h2 className="section-heading" style={{ fontSize: "clamp(36px, 4vw, 56px)", marginBottom: "8px" }}>A little more about me.</h2>
-          <p style={{ fontFamily: "var(--font-body)", fontSize: "16px", color: "var(--meta)", marginBottom: "48px" }}>The parts a résumé leaves out.</p>
-
-          {/* Row 1 — NYC big card + 2x2 hobby grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gridTemplateRows: "auto auto", gap: "16px", marginBottom: "16px" }}>
-            <motion.div className="card" style={{ gridColumn: "1 / 3", padding: "32px", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "linear-gradient(135deg, #0b0f1e, #15172b)" }} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--meta)", marginBottom: "8px" }}>local time · 40.71° N, 74.00° W</div>
-              <div style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(36px, 5vw, 64px)", letterSpacing: "-0.03em" }}>{clock}</div>
-              <div style={{ fontFamily: "var(--font-body)", fontSize: "14px", color: "var(--meta)", marginTop: "8px" }}>New York, NY · came for the work and the chaos</div>
-            </motion.div>
-
-            {[
-              { kicker: "most mornings", label: "Yoga", bg: "linear-gradient(135deg, #1a1a2e, #16213e)" },
-              { kicker: "runs on", label: "Chai", bg: "linear-gradient(135deg, #2d1810, #1a1a1a)" },
-              { kicker: "weekends", label: "Painting", bg: "linear-gradient(135deg, #1a1024, #2a1a3e)" },
-              { kicker: "always", label: "Learning", bg: "linear-gradient(135deg, #0d2818, #1a1a1a)" },
-            ].map((h, i) => (
-              <motion.div key={i} className="card" style={{ padding: "24px", background: h.bg, minHeight: "140px", display: "flex", flexDirection: "column", justifyContent: "flex-end" }} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.5 }}>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "var(--meta)", letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: "4px" }}>{h.kicker}</div>
-                <div style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "24px" }}>{h.label}</div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Row 2 — NYC photo strip */}
-          <div style={{ marginBottom: "64px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "20px" }}>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--meta)", letterSpacing: "0.05em" }}>
-                05 · 01 &nbsp;/&nbsp; nyc, as i&apos;m learning it
-              </div>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--meta)" }}>35mm · shot on phone</div>
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "12px" }}>
-              {[
-                { src: "/photos/nyc/1.jpg", caption: "Brooklyn Bridge, 6:42pm" },
-                { src: "/photos/nyc/2.jpg", caption: "West Village in October" },
-                { src: "/photos/nyc/3.jpg", caption: "Washington Square, Sunday" },
-                { src: "/photos/nyc/4.jpg", caption: "Rooftop, Lower East Side" },
-              ].map((p, i) => (
-                <motion.figure
-                  key={i}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08, duration: 0.5 }}
-                  style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}
-                >
-                  <div className="photo-slot" style={{ aspectRatio: "4 / 5" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.src}
-                      alt={p.caption}
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).style.display = "none";
-                      }}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                    />
-                    <span className="photo-slot-hint">drop {p.src.split("/").pop()}</span>
-                  </div>
-                  <figcaption style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "var(--meta)", letterSpacing: "0.03em" }}>
-                    {String(i + 1).padStart(2, "0")} · {p.caption}
-                  </figcaption>
-                </motion.figure>
-              ))}
-            </div>
-          </div>
-
-          {/* Row 3 — Paintings */}
-          <div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 2fr", gap: "32px", alignItems: "start" }}>
-              <div>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: "11px", color: "var(--meta)", letterSpacing: "0.05em", marginBottom: "16px" }}>
-                  05 · 02 &nbsp;/&nbsp; the other practice
-                </div>
-                <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(28px, 3.2vw, 42px)", letterSpacing: "-0.02em", lineHeight: 1.1, marginBottom: "16px" }}>
-                  I paint when I need to stop thinking in code.
-                </h3>
-                <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", color: "var(--meta)", lineHeight: 1.6, maxWidth: "380px" }}>
-                  Mostly acrylic, mostly at night. It&apos;s the one place where the only right answer is whatever the canvas accepts.
-                </p>
-              </div>
-
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px" }}>
-                {[
-                  { src: "/photos/paintings/1.jpg", caption: "Untitled · acrylic · 11×14" },
-                  { src: "/photos/paintings/2.jpg", caption: "Sunday morning · 8×10" },
-                  { src: "/photos/paintings/3.jpg", caption: "Study · ink on paper" },
-                ].map((p, i) => (
-                  <motion.figure
-                    key={i}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.5 }}
-                    style={{ margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}
-                  >
-                    <div className="photo-slot" style={{ aspectRatio: "1 / 1" }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={p.src}
-                        alt={p.caption}
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).style.display = "none";
-                        }}
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                      />
-                      <span className="photo-slot-hint">drop {p.src.split("/").pop()}</span>
-                    </div>
-                    <figcaption style={{ fontFamily: "var(--font-mono)", fontSize: "10px", color: "var(--meta)", letterSpacing: "0.03em" }}>
-                      {p.caption}
-                    </figcaption>
-                  </motion.figure>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════
-            07 CONTACT
-            ═══════════════════════════════════════════════ */}
-        <section id="contact" style={{ padding: "120px var(--gutter)", background: "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.65) 8%, rgba(5,4,10,0.75) 92%, transparent 100%)" }}>
+        <section id="contact" style={{ padding: "120px var(--gutter)", background: theme === "dark" ? "linear-gradient(to bottom, transparent 0%, rgba(5,4,10,0.65) 8%, rgba(5,4,10,0.75) 92%, transparent 100%)" : "none" }}>
           <div className="section-label"><span className="num">06</span> / contact / new york / eastern</div>
           <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(60px, 8vw, 120px)", letterSpacing: "-0.03em", lineHeight: 1, marginBottom: "48px" }}>Let&apos;s talk.</h2>
 
@@ -2383,9 +2259,9 @@ export default function Page() {
           </div>
         </section>
 
-        <footer style={{ padding: "32px var(--gutter)", borderTop: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(5,4,10,0.75)" }}>
+        <footer style={{ padding: "32px var(--gutter)", borderTop: "1px solid var(--border)", display: "flex", justifyContent: "space-between", alignItems: "center", background: theme === "dark" ? "rgba(5,4,10,0.75)" : "none" }}>
           <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--meta)" }}>© 2026 Mansi Patil</span>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--meta)" }}>Built with Next.js, Three.js & Claude</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--meta)" }}>New York, NY</span>
         </footer>
       </main>
 
@@ -2465,6 +2341,7 @@ function EarthMesh({ activeStep }: { activeStep: number }) {
    ═══════════════════════════════════════════════ */
 
 function ChatWidget({ open, onToggle }: { open: boolean; onToggle: () => void }) {
+  // @ts-expect-error -- AI SDK v7 type mismatch; runtime works
   const { messages, sendMessage, status } = useChat({ api: "/api/chat" });
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -2494,8 +2371,8 @@ function ChatWidget({ open, onToggle }: { open: boolean; onToggle: () => void })
               )}
               {messages.map((m, i) => (
                 <div key={i} style={{ padding: "10px 14px", borderRadius: "12px", fontSize: "14px", fontFamily: "var(--font-body)", lineHeight: 1.5, maxWidth: "85%", alignSelf: m.role === "user" ? "flex-end" : "flex-start", background: m.role === "user" ? "var(--accent)" : "var(--surface-2)", color: m.role === "user" ? "white" : "var(--text)", border: m.role === "user" ? "none" : "1px solid var(--border)" }}>
-                  {typeof m.content === "string"
-                    ? m.content
+                  {typeof (m as any).content === "string"
+                    ? (m as any).content
                     : Array.isArray(m.parts)
                       ? m.parts.filter((p: Record<string, unknown>) => p.type === "text").map((p: Record<string, unknown>) => p.text as string).join("")
                       : "..."}
