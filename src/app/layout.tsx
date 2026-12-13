@@ -43,9 +43,16 @@ export const metadata: Metadata = {
     description: "I take AI from prototype to production with customers.",
     type: "website",
     url: "https://ask-mansi.vercel.app",
+    siteName: "Mansi Patil — Portfolio",
+    locale: "en_US",
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mansi Patil — AI Engineer",
+    description: "I take AI from prototype to production with customers.",
+  },
   robots: { index: true, follow: true },
+  category: "technology",
   keywords: [
     "AI Engineer",
     "Forward Deployed Engineer",
