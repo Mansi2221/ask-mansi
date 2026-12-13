@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   title: "Mansi Patil — AI Engineer · Forward Deployed Engineering",
   description:
     "I take AI from prototype to production with customers. AI Engineer with 4+ years building GenAI systems, RAG pipelines, and multi-agent workflows. MS Purdue '26.",
+  metadataBase: new URL("https://ask-mansi.vercel.app"),
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Mansi Patil — AI Engineer",
     description: "I take AI from prototype to production with customers.",
@@ -44,6 +46,16 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  keywords: [
+    "AI Engineer",
+    "Forward Deployed Engineer",
+    "Mansi Patil",
+    "GenAI",
+    "RAG",
+    "LLM",
+    "multi-agent",
+    "Purdue",
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -57,6 +69,33 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})()`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Mansi Patil",
+              jobTitle: "AI Engineer",
+              url: "https://ask-mansi.vercel.app",
+              sameAs: [
+                "https://github.com/Mansi2221",
+                "https://linkedin.com/in/mansi-patil-purdue",
+              ],
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: "Purdue University",
+              },
+              knowsAbout: [
+                "Artificial Intelligence",
+                "Machine Learning",
+                "RAG Pipelines",
+                "Multi-Agent Systems",
+                "LLM Applications",
+              ],
+            }),
           }}
         />
       </head>
