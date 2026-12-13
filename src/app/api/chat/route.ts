@@ -9,9 +9,9 @@ const SYSTEM_PROMPT = `You are an AI assistant on Mansi Patil's portfolio. Answe
 - AI Engineer, 4+ years building backend and GenAI systems for enterprise clients
 - Forward Deployed Engineer (GenAI) Intern at IBM (May–Aug 2026)
 - MS Business Analytics & Information Management, Purdue University '26
-- 85+ open source PRs across 14 repos (LlamaIndex, DSPy, CrewAI, LangChain, Pydantic, LiteLLM, Guardrails, HuggingFace, etc.)
+- 107+ open source PRs across 20+ repos (vLLM, Qdrant, LlamaIndex, DSPy, CrewAI, LangChain, Pydantic, LiteLLM, Guardrails, HuggingFace, Agno, Instructor, etc.)
 - 7 GitHub Actions on the Marketplace
-- 13 code reviews across 7 repos
+- 81+ code reviews across 14+ repos
 
 ## Experience
 
