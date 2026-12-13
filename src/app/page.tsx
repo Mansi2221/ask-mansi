@@ -860,7 +860,9 @@ function ProjectScreenshot({ project }: { project: typeof projects[number] }) {
   return (
     <img
       src={project.screenshot}
-      alt={project.title}
+      alt={`Screenshot of ${project.title} — ${project.tagline}`}
+      loading="lazy"
+      decoding="async"
       style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top left", display: "block" }}
       draggable={false}
     />
@@ -1160,7 +1162,7 @@ export default function Page() {
 
 
       {/* ── HEADER ── */}
-      <header className="nav-fixed fixed top-0 left-0 right-0 z-50 flex items-center justify-between" style={{ padding: "0 var(--gutter)" }}>
+      <header className="nav-fixed fixed top-0 left-0 right-0 z-50 flex items-center justify-between" role="banner" aria-label="Site navigation" style={{ padding: "0 var(--gutter)" }}>
         <div className="flex items-center gap-3">
           <div className="mascot-bob" style={{ width: 32, height: 32 }}>
             <svg viewBox="0 0 32 32" width="32" height="32" style={{ imageRendering: "pixelated" }}>
@@ -1186,15 +1188,15 @@ export default function Page() {
             color: "var(--text)",
           }}>Mansi Patil</span>
         </div>
-        <div className="flex items-center gap-6">
+        <nav className="flex items-center gap-6" aria-label="Main navigation">
           {["Work", "Experience", "Contact"].map(link => (
             <a key={link} href={`#${link.toLowerCase() === "about" ? "contact" : link.toLowerCase()}`} style={{ fontFamily: "var(--font-mono)", fontSize: "12px", color: "var(--meta)", letterSpacing: "0.02em", textDecoration: "none" }} className="link-hover">{link}</a>
           ))}
-          <button onClick={toggle} className="toggle-btn">
+          <button onClick={toggle} className="toggle-btn" aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
             {theme === "dark" ? "◐ View in light mode" : "◑ View in dark mode"}
           </button>
-          <button onClick={() => setCmdkOpen(true)} className="toggle-btn" style={{ padding: "6px 10px" }}>⌘ K</button>
-        </div>
+          <button onClick={() => setCmdkOpen(true)} className="toggle-btn" aria-label="Open command palette" style={{ padding: "6px 10px" }}>⌘ K</button>
+        </nav>
       </header>
 
       {/* Fixed full-viewport 3D background — continuous starfield */}
@@ -1239,7 +1241,7 @@ export default function Page() {
         onPrev={() => navPlanet(-1)}
       />
 
-      <main style={{ position: "relative", zIndex: 1 }}>
+      <main id="main-content" role="main" style={{ position: "relative", zIndex: 1 }}>
         {/* ═══════════════════════════════════════════════
             01 HERO
             ═══════════════════════════════════════════════ */}

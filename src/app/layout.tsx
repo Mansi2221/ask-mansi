@@ -100,6 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-dvh antialiased" style={{ background: "var(--bg)", color: "var(--text)" }}>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         {children}
       </body>
     </html>
